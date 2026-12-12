@@ -14,10 +14,10 @@ def _md_table(df: pd.DataFrame, floatfmt: dict | None = None) -> str:
     floatfmt = floatfmt or {}
     cols = list(df.columns)
     lines = ["| " + " | ".join(map(str, cols)) + " |", "|" + "|".join(["---"] * len(cols)) + "|"]
-    for _, r in df.iterrows():
+    for i in range(len(df)):
         cells = []
         for c in cols:
-            v = r[c]
+            v = df[c].iloc[i]  # column-wise access keeps integer columns as integers
             if c in floatfmt and pd.notna(v) and not isinstance(v, str):
                 cells.append(floatfmt[c].format(v))
             else:
@@ -68,7 +68,9 @@ def build_report(R: dict, T: dict, include_titles: bool) -> str:
     w(_md_table(pd.DataFrame(rows, columns=["Step", "This run", "Colab / paper"])))
     wd = c["words"]
     w(f"\nWords per document (final corpus): mean {wd['mean']:.2f}, SD {wd['std']:.2f}, "
-      f"min {wd['min']}, median {wd['median']:.0f}, max {wd['max']}.\n")
+      f"min {wd['min']}, median {wd['median']:.0f}, max {wd['max']}. "
+      "(The paper's 61.29 / 49.95 come from notebook Step 5, which describes all 11,816 rows "
+      "before cleaning.)\n")
 
     # Tokens
     t = R["tokens"]
@@ -113,6 +115,15 @@ def build_report(R: dict, T: dict, include_titles: bool) -> str:
       "of the 15 keywords):\n")
     w(_md_table(T["match"], {"keyword_jaccard": "{:.3f}"}))
     w("\n" + R["matching_note"] + "\n")
+    diffs = []
+    for r in T["match"].itertuples():
+        if r.keyword_jaccard < 1:
+            loc = set(T["keywords"].loc[T["keywords"]["cluster"] == r.local_cluster, "term"])
+            refk = set(map(str, ref["keywords"][int(r.reference_cluster)]))
+            diffs.append(f"cluster {r.local_cluster}: only in this run {sorted(loc - refk)}, "
+                         f"only in the paper {sorted(refk - loc)}")
+    if diffs:
+        w("Keyword lists that differ from the paper's Table 2: " + "; ".join(diffs) + ".\n")
 
     # Keywords + nearest docs
     w("## 6. Keywords and centroid-nearest documents per cluster\n")
@@ -143,7 +154,9 @@ def build_report(R: dict, T: dict, include_titles: bool) -> str:
       "0..19), K-Means refit with random_state=42, ARI against the full-data labels on the same documents:\n")
     w(_md_table(T["sub_stab"], {"ari_vs_full": "{:.4f}"}))
     w(f"\nMean ARI = **{st['subsample_ari_mean']:.4f} ± {st['subsample_ari_sd']:.4f}** (SD), "
-      f"min {st['subsample_ari_min']:.4f}, max {st['subsample_ari_max']:.4f}.\n")
+      f"median {st['subsample_ari_median']:.4f}, min {st['subsample_ari_min']:.4f}, "
+      f"max {st['subsample_ari_max']:.4f}; subsamples with ARI < 0.90: "
+      f"{st['subsample_n_below_0_90']} of {len(T['sub_stab'])}.\n")
 
     # Baseline
     b = R["baseline_tfidf"]

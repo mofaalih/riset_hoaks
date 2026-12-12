@@ -1,0 +1,1074 @@
+{
+  "run": {
+    "started": "2026-12-12T14:16:24",
+    "finished": "2026-12-12T14:27:26",
+    "total_minutes": 11.029031292597454
+  },
+  "config": {
+    "data": {
+      "path": "../Cleaned Dataset V3/tbh_cleaned_v3.csv",
+      "text_column": "clean_text",
+      "title_column": "judul",
+      "url_column": "url",
+      "min_words": 3
+    },
+    "model": {
+      "name": "firqaaa/indo-sentence-bert-base",
+      "revision": "af8d649e60fbd85b6e1dee7649a749a83996304f",
+      "batch_size": 64,
+      "normalize_embeddings": false,
+      "checkpoint_batches": 10,
+      "device": "auto"
+    },
+    "seed": 42,
+    "kmeans": {
+      "k_min": 2,
+      "k_max": 10,
+      "final_k": 7,
+      "n_init": 10,
+      "random_state": 42
+    },
+    "keywords": {
+      "top_n": 15,
+      "max_features": 15,
+      "ngram_range": [
+        1,
+        1
+      ]
+    },
+    "nearest_docs": {
+      "n": 5
+    },
+    "pca": {
+      "n_components": 2,
+      "random_state": 42
+    },
+    "baseline_tfidf": {
+      "ngram_range": [
+        1,
+        1
+      ],
+      "min_df": 5,
+      "max_df": 0.5,
+      "top_terms": 12
+    },
+    "stability": {
+      "seeds": [
+        0,
+        1,
+        7,
+        123,
+        2024
+      ],
+      "subsample_fraction": 0.8,
+      "subsample_seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    "paths": {
+      "outputs": "outputs",
+      "embeddings": "outputs/embeddings/embeddings_indobert.npy",
+      "tables": "outputs/tables",
+      "figures": "outputs/figures",
+      "private": "outputs/private"
+    },
+    "cluster_names": {
+      "0": "Natural disasters",
+      "1": "Politics and government",
+      "2": "Social aid and job recruitment",
+      "3": "Health",
+      "4": "General social media claims",
+      "5": "Geopolitics and international conflict",
+      "6": "Prize and lottery fraud"
+    },
+    "reference": {
+      "n_raw": 11816,
+      "n_final": 11777,
+      "n_duplicates_dropped": 39,
+      "duplicate_rows": 77,
+      "duplicate_groups": 38,
+      "sweep": {
+        "2": {
+          "inertia": 4147303.25,
+          "silhouette": 0.0504
+        },
+        "3": {
+          "inertia": 3973088.0,
+          "silhouette": 0.0498
+        },
+        "4": {
+          "inertia": 3868688.5,
+          "silhouette": 0.0537
+        },
+        "5": {
+          "inertia": 3799404.25,
+          "silhouette": 0.0578
+        },
+        "6": {
+          "inertia": 3736767.25,
+          "silhouette": 0.0577
+        },
+        "7": {
+          "inertia": 3681592.25,
+          "silhouette": 0.0592
+        },
+        "8": {
+          "inertia": 3639089.5,
+          "silhouette": 0.058
+        },
+        "9": {
+          "inertia": 3599947.0,
+          "silhouette": 0.0307
+        },
+        "10": {
+          "inertia": 3563224.0,
+          "silhouette": 0.0315
+        }
+      },
+      "cluster_sizes": [
+        665,
+        2285,
+        1441,
+        1336,
+        3502,
+        1281,
+        1267
+      ],
+      "pca_explained_variance_pct": 13.69,
+      "tokens_mean": 78.2,
+      "tokens_over_512": 10,
+      "baseline_k7_silhouette": 0.0089,
+      "baseline_k7_largest_cluster": 5439,
+      "keywords": {
+        "0": [
+          "gempa",
+          "hari",
+          "banjir",
+          "bencana",
+          "kota",
+          "rumah",
+          "video",
+          "2024",
+          "terjadi",
+          "2025",
+          "tsunami",
+          "sebuah",
+          "narasi",
+          "akun",
+          "facebook"
+        ],
+        "1": [
+          "prabowo",
+          "jokowi",
+          "presiden",
+          "indonesia",
+          "rakyat",
+          "jadi",
+          "pak",
+          "dpr",
+          "negara",
+          "gibran",
+          "yg",
+          "2024",
+          "anies",
+          "menjadi",
+          "narasi"
+        ],
+        "2": [
+          "bantuan",
+          "pendaftaran",
+          "2025",
+          "indonesia",
+          "gratis",
+          "program",
+          "kerja",
+          "tahun",
+          "daftar",
+          "000",
+          "akun",
+          "rp",
+          "tautan",
+          "bpjs",
+          "sosial"
+        ],
+        "3": [
+          "yg",
+          "orang",
+          "vaksin",
+          "air",
+          "semua",
+          "lebih",
+          "kesehatan",
+          "hari",
+          "anak",
+          "video",
+          "sakit",
+          "tersebut",
+          "obat",
+          "narasi",
+          "facebook"
+        ],
+        "4": [
+          "video",
+          "akun",
+          "facebook",
+          "narasi",
+          "2025",
+          "beredar",
+          "sebuah",
+          "2024",
+          "dibagikan",
+          "tersebut",
+          "media",
+          "diklaim",
+          "sosial",
+          "berikut",
+          "indonesia"
+        ],
+        "5": [
+          "indonesia",
+          "israel",
+          "iran",
+          "negara",
+          "palestina",
+          "dunia",
+          "timnas",
+          "amerika",
+          "china",
+          "presiden",
+          "orang",
+          "perang",
+          "militer",
+          "tni",
+          "gaza"
+        ],
+        "6": [
+          "unit",
+          "bank",
+          "hadiah",
+          "uang",
+          "000",
+          "daftar",
+          "gratis",
+          "akun",
+          "undian",
+          "10",
+          "mobil",
+          "rp",
+          "berhadiah",
+          "nasabah",
+          "motor"
+        ]
+      }
+    }
+  },
+  "reference": {
+    "n_raw": 11816,
+    "n_final": 11777,
+    "n_duplicates_dropped": 39,
+    "duplicate_rows": 77,
+    "duplicate_groups": 38,
+    "sweep": {
+      "2": {
+        "inertia": 4147303.25,
+        "silhouette": 0.0504
+      },
+      "3": {
+        "inertia": 3973088.0,
+        "silhouette": 0.0498
+      },
+      "4": {
+        "inertia": 3868688.5,
+        "silhouette": 0.0537
+      },
+      "5": {
+        "inertia": 3799404.25,
+        "silhouette": 0.0578
+      },
+      "6": {
+        "inertia": 3736767.25,
+        "silhouette": 0.0577
+      },
+      "7": {
+        "inertia": 3681592.25,
+        "silhouette": 0.0592
+      },
+      "8": {
+        "inertia": 3639089.5,
+        "silhouette": 0.058
+      },
+      "9": {
+        "inertia": 3599947.0,
+        "silhouette": 0.0307
+      },
+      "10": {
+        "inertia": 3563224.0,
+        "silhouette": 0.0315
+      }
+    },
+    "cluster_sizes": [
+      665,
+      2285,
+      1441,
+      1336,
+      3502,
+      1281,
+      1267
+    ],
+    "pca_explained_variance_pct": 13.69,
+    "tokens_mean": 78.2,
+    "tokens_over_512": 10,
+    "baseline_k7_silhouette": 0.0089,
+    "baseline_k7_largest_cluster": 5439,
+    "keywords": {
+      "0": [
+        "gempa",
+        "hari",
+        "banjir",
+        "bencana",
+        "kota",
+        "rumah",
+        "video",
+        "2024",
+        "terjadi",
+        "2025",
+        "tsunami",
+        "sebuah",
+        "narasi",
+        "akun",
+        "facebook"
+      ],
+      "1": [
+        "prabowo",
+        "jokowi",
+        "presiden",
+        "indonesia",
+        "rakyat",
+        "jadi",
+        "pak",
+        "dpr",
+        "negara",
+        "gibran",
+        "yg",
+        "2024",
+        "anies",
+        "menjadi",
+        "narasi"
+      ],
+      "2": [
+        "bantuan",
+        "pendaftaran",
+        "2025",
+        "indonesia",
+        "gratis",
+        "program",
+        "kerja",
+        "tahun",
+        "daftar",
+        "000",
+        "akun",
+        "rp",
+        "tautan",
+        "bpjs",
+        "sosial"
+      ],
+      "3": [
+        "yg",
+        "orang",
+        "vaksin",
+        "air",
+        "semua",
+        "lebih",
+        "kesehatan",
+        "hari",
+        "anak",
+        "video",
+        "sakit",
+        "tersebut",
+        "obat",
+        "narasi",
+        "facebook"
+      ],
+      "4": [
+        "video",
+        "akun",
+        "facebook",
+        "narasi",
+        "2025",
+        "beredar",
+        "sebuah",
+        "2024",
+        "dibagikan",
+        "tersebut",
+        "media",
+        "diklaim",
+        "sosial",
+        "berikut",
+        "indonesia"
+      ],
+      "5": [
+        "indonesia",
+        "israel",
+        "iran",
+        "negara",
+        "palestina",
+        "dunia",
+        "timnas",
+        "amerika",
+        "china",
+        "presiden",
+        "orang",
+        "perang",
+        "militer",
+        "tni",
+        "gaza"
+      ],
+      "6": [
+        "unit",
+        "bank",
+        "hadiah",
+        "uang",
+        "000",
+        "daftar",
+        "gratis",
+        "akun",
+        "undian",
+        "10",
+        "mobil",
+        "rp",
+        "berhadiah",
+        "nasabah",
+        "motor"
+      ]
+    }
+  },
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "processor": "Intel64 Family 6 Model 142 Stepping 9, GenuineIntel",
+    "device": "cpu",
+    "gpu_name": null,
+    "torch_num_threads": 2,
+    "packages": {
+      "torch": "2.9.1+cpu",
+      "sentence-transformers": "5.1.2",
+      "transformers": "4.57.1",
+      "tokenizers": "0.22.1",
+      "huggingface_hub": "0.36.0",
+      "scikit-learn": "1.6.1",
+      "scipy": "1.15.3",
+      "numpy": "2.2.6",
+      "pandas": "2.2.3",
+      "matplotlib": "3.10.7",
+      "wordcloud": "1.9.4",
+      "Sastrawi": "1.0.1",
+      "PyYAML": "6.0.2"
+    }
+  },
+  "cleaning": {
+    "raw_rows": 11816,
+    "raw_columns": [
+      "url",
+      "judul",
+      "narasi",
+      "hoax",
+      "clean_text"
+    ],
+    "dropped_missing_text": 0,
+    "dropped_short": 0,
+    "duplicate_rows_incl_first": 77,
+    "duplicate_groups": 38,
+    "dropped_duplicates": 39,
+    "final_documents": 11777,
+    "total_dropped": 39,
+    "words": {
+      "mean": 61.38490277659845,
+      "std": 49.98469554811939,
+      "min": 10,
+      "median": 48.0,
+      "max": 670
+    }
+  },
+  "tokens": {
+    "max_seq_length": 512,
+    "n_special_tokens": 2,
+    "with_special": {
+      "mean": 78.16277490022927,
+      "median": 61.0,
+      "std": 62.27387010730637,
+      "min": 12,
+      "max": 840
+    },
+    "without_special": {
+      "mean": 76.16277490022927,
+      "median": 59.0,
+      "std": 62.27387010730637,
+      "min": 10,
+      "max": 838
+    },
+    "n_over_max_seq_length": 10,
+    "n_over_512_without_special": 10,
+    "pct_over_max_seq_length": 0.08491126772522714
+  },
+  "embeddings": {
+    "path": "C:\\Users\\Falih\\Documents\\Riset Hoaks\\riset-hoaks-code\\outputs\\embeddings\\embeddings_indobert.npy",
+    "model": "firqaaa/indo-sentence-bert-base",
+    "revision": "af8d649e60fbd85b6e1dee7649a749a83996304f",
+    "max_seq_length": 512,
+    "device": "cpu",
+    "batch_size": 64,
+    "normalize_embeddings": false,
+    "cached": true,
+    "shape": [
+      11777,
+      768
+    ]
+  },
+  "k_sweep": [
+    {
+      "k": 2,
+      "inertia": 4147297.0,
+      "silhouette": 0.05037346109747887,
+      "n_iter": 29,
+      "largest_cluster": 6867,
+      "smallest_cluster": 4910,
+      "sizes": "6867 4910"
+    },
+    {
+      "k": 3,
+      "inertia": 3973080.0,
+      "silhouette": 0.04983219504356384,
+      "n_iter": 25,
+      "largest_cluster": 5003,
+      "smallest_cluster": 2566,
+      "sizes": "4208 5003 2566"
+    },
+    {
+      "k": 4,
+      "inertia": 3868698.75,
+      "silhouette": 0.05370199307799339,
+      "n_iter": 43,
+      "largest_cluster": 3865,
+      "smallest_cluster": 2456,
+      "sizes": "2930 2526 2456 3865"
+    },
+    {
+      "k": 5,
+      "inertia": 3799404.0,
+      "silhouette": 0.057772524654865265,
+      "n_iter": 42,
+      "largest_cluster": 3681,
+      "smallest_cluster": 1479,
+      "sizes": "1479 3681 2332 2509 1776"
+    },
+    {
+      "k": 6,
+      "inertia": 3736765.0,
+      "silhouette": 0.057680994272232056,
+      "n_iter": 48,
+      "largest_cluster": 3632,
+      "smallest_cluster": 1241,
+      "sizes": "1460 1740 1241 1413 2291 3632"
+    },
+    {
+      "k": 7,
+      "inertia": 3681586.5,
+      "silhouette": 0.05922551453113556,
+      "n_iter": 27,
+      "largest_cluster": 3502,
+      "smallest_cluster": 665,
+      "sizes": "665 2285 1441 1336 3502 1281 1267"
+    },
+    {
+      "k": 8,
+      "inertia": 3639093.0,
+      "silhouette": 0.05802680179476738,
+      "n_iter": 71,
+      "largest_cluster": 3442,
+      "smallest_cluster": 456,
+      "sizes": "1396 3442 658 1252 456 1942 1358 1273"
+    },
+    {
+      "k": 9,
+      "inertia": 3599939.0,
+      "silhouette": 0.03069402649998665,
+      "n_iter": 33,
+      "largest_cluster": 2186,
+      "smallest_cluster": 457,
+      "sizes": "1254 457 2186 1387 1811 573 1241 1292 1576"
+    },
+    {
+      "k": 10,
+      "inertia": 3563215.5,
+      "silhouette": 0.031524330377578735,
+      "n_iter": 98,
+      "largest_cluster": 2159,
+      "smallest_cluster": 432,
+      "sizes": "927 588 432 1149 1540 562 2159 1706 1120 1594"
+    }
+  ],
+  "final_model": {
+    "k": 7,
+    "inertia": 3681586.5,
+    "silhouette_euclidean": 0.05922551453113556,
+    "silhouette_cosine": 0.11056631058454514,
+    "cluster_sizes": [
+      665,
+      2285,
+      1441,
+      1336,
+      3502,
+      1281,
+      1267
+    ]
+  },
+  "pca": {
+    "pc1_pct": 7.600217342376709,
+    "pc2_pct": 6.094074249267578,
+    "total_pct": 13.694292068481445
+  },
+  "cluster_names_local": {
+    "0": "Natural disasters",
+    "1": "Politics and government",
+    "2": "Social aid and job recruitment",
+    "3": "Health",
+    "4": "General social media claims",
+    "5": "Geopolitics and international conflict",
+    "6": "Prize and lottery fraud"
+  },
+  "cluster_matching": [
+    {
+      "local_cluster": 0,
+      "local_size": 665,
+      "reference_cluster": 0,
+      "reference_size": 665,
+      "keyword_jaccard": 0.875,
+      "shared_keywords": 14
+    },
+    {
+      "local_cluster": 1,
+      "local_size": 2285,
+      "reference_cluster": 1,
+      "reference_size": 2285,
+      "keyword_jaccard": 1.0,
+      "shared_keywords": 15
+    },
+    {
+      "local_cluster": 2,
+      "local_size": 1441,
+      "reference_cluster": 2,
+      "reference_size": 1441,
+      "keyword_jaccard": 1.0,
+      "shared_keywords": 15
+    },
+    {
+      "local_cluster": 3,
+      "local_size": 1336,
+      "reference_cluster": 3,
+      "reference_size": 1336,
+      "keyword_jaccard": 1.0,
+      "shared_keywords": 15
+    },
+    {
+      "local_cluster": 4,
+      "local_size": 3502,
+      "reference_cluster": 4,
+      "reference_size": 3502,
+      "keyword_jaccard": 1.0,
+      "shared_keywords": 15
+    },
+    {
+      "local_cluster": 5,
+      "local_size": 1281,
+      "reference_cluster": 5,
+      "reference_size": 1281,
+      "keyword_jaccard": 1.0,
+      "shared_keywords": 15
+    },
+    {
+      "local_cluster": 6,
+      "local_size": 1267,
+      "reference_cluster": 6,
+      "reference_size": 1267,
+      "keyword_jaccard": 1.0,
+      "shared_keywords": 15
+    }
+  ],
+  "matching_note": "Cluster numbering and sizes are identical to the Colab run, so the Colab topic names apply directly.",
+  "stability": {
+    "seeds": [
+      {
+        "seed": 0,
+        "ari_vs_seed42": 0.9839228890148314,
+        "inertia": 3681621.25,
+        "sizes": "3494 2294 1446 1370 1268 1253 652"
+      },
+      {
+        "seed": 1,
+        "ari_vs_seed42": 0.9906472856685743,
+        "inertia": 3681590.0,
+        "sizes": "3500 2293 1448 1315 1284 1272 665"
+      },
+      {
+        "seed": 7,
+        "ari_vs_seed42": 0.9902028032637862,
+        "inertia": 3681588.0,
+        "sizes": "3499 2302 1443 1319 1276 1272 666"
+      },
+      {
+        "seed": 123,
+        "ari_vs_seed42": 0.986409607266074,
+        "inertia": 3681598.5,
+        "sizes": "3505 2302 1464 1329 1266 1245 666"
+      },
+      {
+        "seed": 2024,
+        "ari_vs_seed42": 0.9941918872727897,
+        "inertia": 3681594.0,
+        "sizes": "3503 2293 1440 1331 1279 1269 662"
+      }
+    ],
+    "seed_ari_mean": 0.989074894497211,
+    "seed_ari_sd": 0.0039867005079938945,
+    "subsample": [
+      {
+        "subsample_seed": 0,
+        "n_docs": 9422,
+        "ari_vs_full": 0.9763161371995291
+      },
+      {
+        "subsample_seed": 1,
+        "n_docs": 9422,
+        "ari_vs_full": 0.971236698218753
+      },
+      {
+        "subsample_seed": 2,
+        "n_docs": 9422,
+        "ari_vs_full": 0.9701314198558099
+      },
+      {
+        "subsample_seed": 3,
+        "n_docs": 9422,
+        "ari_vs_full": 0.9744518660794176
+      },
+      {
+        "subsample_seed": 4,
+        "n_docs": 9422,
+        "ari_vs_full": 0.9684194403218406
+      },
+      {
+        "subsample_seed": 5,
+        "n_docs": 9422,
+        "ari_vs_full": 0.9842564206819585
+      },
+      {
+        "subsample_seed": 6,
+        "n_docs": 9422,
+        "ari_vs_full": 0.9814175751776367
+      },
+      {
+        "subsample_seed": 7,
+        "n_docs": 9422,
+        "ari_vs_full": 0.9719954858450109
+      },
+      {
+        "subsample_seed": 8,
+        "n_docs": 9422,
+        "ari_vs_full": 0.972541586165519
+      },
+      {
+        "subsample_seed": 9,
+        "n_docs": 9422,
+        "ari_vs_full": 0.978774544105877
+      },
+      {
+        "subsample_seed": 10,
+        "n_docs": 9422,
+        "ari_vs_full": 0.9709193340667558
+      },
+      {
+        "subsample_seed": 11,
+        "n_docs": 9422,
+        "ari_vs_full": 0.9672763308419005
+      },
+      {
+        "subsample_seed": 12,
+        "n_docs": 9422,
+        "ari_vs_full": 0.9620679669668727
+      },
+      {
+        "subsample_seed": 13,
+        "n_docs": 9422,
+        "ari_vs_full": 0.6951283063364033
+      },
+      {
+        "subsample_seed": 14,
+        "n_docs": 9422,
+        "ari_vs_full": 0.9840105002138853
+      },
+      {
+        "subsample_seed": 15,
+        "n_docs": 9422,
+        "ari_vs_full": 0.9743131120624875
+      },
+      {
+        "subsample_seed": 16,
+        "n_docs": 9422,
+        "ari_vs_full": 0.967036003583604
+      },
+      {
+        "subsample_seed": 17,
+        "n_docs": 9422,
+        "ari_vs_full": 0.9846884790471643
+      },
+      {
+        "subsample_seed": 18,
+        "n_docs": 9422,
+        "ari_vs_full": 0.9585438667888566
+      },
+      {
+        "subsample_seed": 19,
+        "n_docs": 9422,
+        "ari_vs_full": 0.9783603534157215
+      }
+    ],
+    "subsample_ari_mean": 0.9595942713487503,
+    "subsample_ari_sd": 0.06265419526633646,
+    "subsample_ari_median": 0.972268536005265,
+    "subsample_n_below_0_90": 1,
+    "subsample_ari_min": 0.6951283063364033,
+    "subsample_ari_max": 0.9846884790471643
+  },
+  "baseline_tfidf": {
+    "k": 7,
+    "vocabulary_size": 8582,
+    "inertia": 11303.259780732704,
+    "silhouette_euclidean": 0.008886062646034873,
+    "cluster_sizes": [
+      1167,
+      847,
+      5439,
+      2840,
+      678,
+      247,
+      559
+    ],
+    "ari_vs_indobert_k7": 0.23497723121443406,
+    "k_sweep": [
+      {
+        "k": 2,
+        "inertia": 11547.100799551241,
+        "silhouette": 0.004598836936258298,
+        "n_iter": 15,
+        "largest_cluster": 9872,
+        "smallest_cluster": 1905,
+        "sizes": "1905 9872"
+      },
+      {
+        "k": 3,
+        "inertia": 11470.23818162337,
+        "silhouette": 0.005581048777988411,
+        "n_iter": 17,
+        "largest_cluster": 9876,
+        "smallest_cluster": 256,
+        "sizes": "9876 256 1645"
+      },
+      {
+        "k": 4,
+        "inertia": 11404.55283414089,
+        "silhouette": 0.0075130716480250655,
+        "n_iter": 19,
+        "largest_cluster": 6568,
+        "smallest_cluster": 257,
+        "sizes": "6568 3488 1464 257"
+      },
+      {
+        "k": 5,
+        "inertia": 11365.962874921988,
+        "silhouette": 0.007850294791309153,
+        "n_iter": 26,
+        "largest_cluster": 6572,
+        "smallest_cluster": 254,
+        "sizes": "254 6572 3414 843 694"
+      },
+      {
+        "k": 6,
+        "inertia": 11339.99832993917,
+        "silhouette": 0.00820911072536456,
+        "n_iter": 15,
+        "largest_cluster": 5804,
+        "smallest_cluster": 254,
+        "sizes": "556 750 254 1457 2956 5804"
+      },
+      {
+        "k": 7,
+        "inertia": 11303.259780732704,
+        "silhouette": 0.008886062646034873,
+        "n_iter": 31,
+        "largest_cluster": 5439,
+        "smallest_cluster": 247,
+        "sizes": "1167 847 5439 2840 678 247 559"
+      },
+      {
+        "k": 8,
+        "inertia": 11276.846473405278,
+        "silhouette": 0.009320139744661046,
+        "n_iter": 27,
+        "largest_cluster": 5272,
+        "smallest_cluster": 247,
+        "sizes": "554 669 304 1136 247 841 2754 5272"
+      },
+      {
+        "k": 9,
+        "inertia": 11252.081607074644,
+        "silhouette": 0.00987963507690436,
+        "n_iter": 23,
+        "largest_cluster": 5328,
+        "smallest_cluster": 246,
+        "sizes": "672 2640 246 5328 547 850 502 303 689"
+      },
+      {
+        "k": 10,
+        "inertia": 11231.137755853071,
+        "silhouette": 0.010341679510697024,
+        "n_iter": 33,
+        "largest_cluster": 5177,
+        "smallest_cluster": 225,
+        "sizes": "375 661 826 247 2612 544 636 225 5177 474"
+      }
+    ]
+  },
+  "figures": [
+    "fig1_length_hist.png",
+    "fig2_k_selection.png",
+    "fig3_cluster_sizes.png",
+    "fig4_wordclouds.png",
+    "fig5_pca.png"
+  ],
+  "comparison": [
+    {
+      "Quantity": "Documents after cleaning",
+      "This run": "11,777",
+      "Paper / Colab": "11,777",
+      "Difference": "+0",
+      "Match": "yes"
+    },
+    {
+      "Quantity": "WCSS, K=7",
+      "This run": "3,681,586.50",
+      "Paper / Colab": "3,681,592.25",
+      "Difference": "-5.75",
+      "Match": "no"
+    },
+    {
+      "Quantity": "Silhouette (Euclidean), K=7",
+      "This run": "0.0592",
+      "Paper / Colab": "0.0592",
+      "Difference": "+0.0000",
+      "Match": "yes"
+    },
+    {
+      "Quantity": "PCA 2D explained variance (%)",
+      "This run": "13.69",
+      "Paper / Colab": "13.69",
+      "Difference": "+0.00",
+      "Match": "yes"
+    },
+    {
+      "Quantity": "Mean tokens per document (with special)",
+      "This run": "78.2",
+      "Paper / Colab": "78.2",
+      "Difference": "-0.0",
+      "Match": "yes"
+    },
+    {
+      "Quantity": "Documents > 512 tokens",
+      "This run": "10",
+      "Paper / Colab": "10",
+      "Difference": "+0",
+      "Match": "yes"
+    },
+    {
+      "Quantity": "Baseline TF-IDF Silhouette, K=7",
+      "This run": "0.0089",
+      "Paper / Colab": "0.0089",
+      "Difference": "-0.0000",
+      "Match": "yes"
+    },
+    {
+      "Quantity": "Baseline TF-IDF largest cluster, K=7",
+      "This run": "5,439",
+      "Paper / Colab": "5,439",
+      "Difference": "+0",
+      "Match": "yes"
+    },
+    {
+      "Quantity": "Size of cluster 0 (same number)",
+      "This run": "665",
+      "Paper / Colab": "665",
+      "Difference": "+0",
+      "Match": "yes"
+    },
+    {
+      "Quantity": "Size of cluster 1 (same number)",
+      "This run": "2,285",
+      "Paper / Colab": "2,285",
+      "Difference": "+0",
+      "Match": "yes"
+    },
+    {
+      "Quantity": "Size of cluster 2 (same number)",
+      "This run": "1,441",
+      "Paper / Colab": "1,441",
+      "Difference": "+0",
+      "Match": "yes"
+    },
+    {
+      "Quantity": "Size of cluster 3 (same number)",
+      "This run": "1,336",
+      "Paper / Colab": "1,336",
+      "Difference": "+0",
+      "Match": "yes"
+    },
+    {
+      "Quantity": "Size of cluster 4 (same number)",
+      "This run": "3,502",
+      "Paper / Colab": "3,502",
+      "Difference": "+0",
+      "Match": "yes"
+    },
+    {
+      "Quantity": "Size of cluster 5 (same number)",
+      "This run": "1,281",
+      "Paper / Colab": "1,281",
+      "Difference": "+0",
+      "Match": "yes"
+    },
+    {
+      "Quantity": "Size of cluster 6 (same number)",
+      "This run": "1,267",
+      "Paper / Colab": "1,267",
+      "Difference": "+0",
+      "Match": "yes"
+    }
+  ]
+}

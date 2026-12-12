@@ -125,6 +125,8 @@ def main() -> None:
         "subsample": sub_df.to_dict(orient="records"),
         "subsample_ari_mean": float(sub_df["ari_vs_full"].mean()),
         "subsample_ari_sd": float(sub_df["ari_vs_full"].std(ddof=1)),
+        "subsample_ari_median": float(sub_df["ari_vs_full"].median()),
+        "subsample_n_below_0_90": int((sub_df["ari_vs_full"] < 0.90).sum()),
         "subsample_ari_min": float(sub_df["ari_vs_full"].min()),
         "subsample_ari_max": float(sub_df["ari_vs_full"].max()),
     }

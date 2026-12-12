@@ -57,6 +57,8 @@ def fig2_k_selection(sweep, final_k: int, out: Path) -> str:
         (axes[1], sil, "Mean Silhouette (Euclidean)", "(b) Silhouette coefficient", "{:.4f}"),
     ]:
         ax.plot(ks, y, color=CLUSTER_COLORS[0], linewidth=2, marker="o", markersize=5, zorder=2)
+        span = y.max() - y.min()
+        ax.set_ylim(y.min() - 0.08 * span, y.max() + 0.35 * span)  # headroom for the label
         i = list(ks).index(final_k)
         ax.plot(ks[i], y[i], marker="o", markersize=10, markerfacecolor="white",
                 markeredgecolor=CLUSTER_COLORS[1], markeredgewidth=2, zorder=3)
@@ -72,7 +74,7 @@ def fig2_k_selection(sweep, final_k: int, out: Path) -> str:
 
 def fig3_cluster_sizes(sizes: list[int], out: Path) -> str:
     k = len(sizes)
-    fig, ax = plt.subplots(figsize=(3.5, 2.7))
+    fig, ax = plt.subplots(figsize=(4.4, 2.8))  # wide enough that 10 pt value labels do not touch
     bars = ax.bar(range(k), sizes, color=[CLUSTER_COLORS[i] for i in range(k)], width=0.72,
                   edgecolor="white", linewidth=1)
     for b, s in zip(bars, sizes):
@@ -111,17 +113,20 @@ def fig4_wordclouds(texts, labels, names: dict[int, str], stopwords, out: Path) 
 def fig5_pca(Z, evr, labels, out: Path) -> str:
     k = int(labels.max()) + 1
     fig, ax = plt.subplots(figsize=(5.5, 4.0))
-    for c in range(k):
+    # draw large clusters first so small ones stay visible; legend keeps the 0..k-1 order
+    for c in sorted(range(k), key=lambda c: -(labels == c).sum()):
         m = labels == c
         ax.scatter(Z[m, 0], Z[m, 1], s=3, alpha=0.45, color=CLUSTER_COLORS[c], linewidths=0,
                    label=f"Cluster {c}", rasterized=True)
     ax.set_xlabel(f"Principal component 1 ({evr[0]*100:.1f}% variance)")
     ax.set_ylabel(f"Principal component 2 ({evr[1]*100:.1f}% variance)")
-    leg = ax.legend(loc="upper left", bbox_to_anchor=(1.01, 1.0), frameon=False, markerscale=4,
-                    handletextpad=0.3)
+    handles, labs = ax.get_legend_handles_labels()
+    order = np.argsort([int(s.split()[-1]) for s in labs])
+    leg = ax.legend([handles[i] for i in order], [labs[i] for i in order], loc="upper left",
+                    bbox_to_anchor=(1.01, 1.0), frameon=False, markerscale=4, handletextpad=0.3)
     for h in leg.legend_handles:
         h.set_alpha(1)
-    fig.text(0.01, -0.02, f"PC1 + PC2 explain {sum(evr)*100:.2f}% of the variance; overlap in 2D "
-             "does not imply overlap in 768-D.", fontsize=10, color=MUTED, ha="left", va="top",
-             wrap=True)
+    fig.text(0.01, -0.02, f"PC1 + PC2 explain {sum(evr)*100:.2f}% of the variance.\n"
+             "Overlap in this 2D view does not imply overlap in 768-D.",
+             fontsize=10, color=MUTED, ha="left", va="top")
     return _save(fig, out / "fig5_pca.png")

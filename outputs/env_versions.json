@@ -1,0 +1,23 @@
+{
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 142 Stepping 9, GenuineIntel",
+  "device": "cpu",
+  "gpu_name": null,
+  "torch_num_threads": 2,
+  "packages": {
+    "torch": "2.9.1+cpu",
+    "sentence-transformers": "5.1.2",
+    "transformers": "4.57.1",
+    "tokenizers": "0.22.1",
+    "huggingface_hub": "0.36.0",
+    "scikit-learn": "1.6.1",
+    "scipy": "1.15.3",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.7",
+    "wordcloud": "1.9.4",
+    "Sastrawi": "1.0.1",
+    "PyYAML": "6.0.2"
+  }
+}
