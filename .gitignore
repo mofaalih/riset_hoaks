@@ -1,0 +1,15 @@
+# Dataset and anything derived from its text: the licence forbids public redistribution.
+data/*
+!data/README.md
+outputs/embeddings/
+outputs/private/
+*.csv
+*.npy
+*.xlsx
+*.parquet
+
+# Python / environment
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/

@@ -1,0 +1,98 @@
+# All paths are relative to the repository root (the folder containing this file).
+data:
+  path: "../Cleaned Dataset V3/tbh_cleaned_v3.csv"   # place tbh_cleaned_v3.csv here, or in data/ and change this
+  text_column: clean_text
+  title_column: judul
+  url_column: url
+  min_words: 3            # documents with fewer whitespace-separated words are dropped
+
+model:
+  name: firqaaa/indo-sentence-bert-base
+  revision: af8d649e60fbd85b6e1dee7649a749a83996304f
+  batch_size: 64
+  # max_seq_length is NOT overridden: the model's own sentence_bert_config.json sets 512.
+  normalize_embeddings: false
+  checkpoint_batches: 10  # save embeddings every 10 batches so an interrupted run can resume
+  device: auto            # auto = cuda if available, else cpu
+
+seed: 42
+
+kmeans:
+  k_min: 2
+  k_max: 10
+  final_k: 7
+  n_init: 10
+  random_state: 42
+
+keywords:                 # identical to Step 15 of the Colab notebook
+  top_n: 15
+  max_features: 15
+  ngram_range: [1, 1]
+
+nearest_docs:
+  n: 5
+
+pca:
+  n_components: 2
+  random_state: 42
+
+baseline_tfidf:
+  ngram_range: [1, 1]
+  min_df: 5
+  max_df: 0.5
+  top_terms: 12
+
+stability:
+  seeds: [0, 1, 7, 123, 2024]
+  subsample_fraction: 0.8
+  subsample_seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+
+paths:
+  outputs: outputs
+  embeddings: outputs/embeddings/embeddings_indobert.npy
+  tables: outputs/tables
+  figures: outputs/figures
+  private: outputs/private    # files that contain dataset text (titles); git-ignored
+
+# English cluster names, keyed by the Colab (reference) cluster id. Local clusters are
+# matched to reference clusters by keyword overlap before these names are applied.
+cluster_names:
+  0: Natural disasters
+  1: Politics and government
+  2: Social aid and job recruitment
+  3: Health
+  4: General social media claims
+  5: Geopolitics and international conflict
+  6: Prize and lottery fraud
+
+# Values reported from the original Colab run (Tesla T4 GPU), used only for comparison.
+reference:
+  n_raw: 11816
+  n_final: 11777
+  n_duplicates_dropped: 39
+  duplicate_rows: 77
+  duplicate_groups: 38
+  sweep:
+    2:  {inertia: 4147303.25, silhouette: 0.0504}
+    3:  {inertia: 3973088.00, silhouette: 0.0498}
+    4:  {inertia: 3868688.50, silhouette: 0.0537}
+    5:  {inertia: 3799404.25, silhouette: 0.0578}
+    6:  {inertia: 3736767.25, silhouette: 0.0577}
+    7:  {inertia: 3681592.25, silhouette: 0.0592}
+    8:  {inertia: 3639089.50, silhouette: 0.0580}
+    9:  {inertia: 3599947.00, silhouette: 0.0307}
+    10: {inertia: 3563224.00, silhouette: 0.0315}
+  cluster_sizes: [665, 2285, 1441, 1336, 3502, 1281, 1267]
+  pca_explained_variance_pct: 13.69
+  tokens_mean: 78.2
+  tokens_over_512: 10
+  baseline_k7_silhouette: 0.0089
+  baseline_k7_largest_cluster: 5439
+  keywords:
+    0: [gempa, hari, banjir, bencana, kota, rumah, video, "2024", terjadi, "2025", tsunami, sebuah, narasi, akun, facebook]
+    1: [prabowo, jokowi, presiden, indonesia, rakyat, jadi, pak, dpr, negara, gibran, yg, "2024", anies, menjadi, narasi]
+    2: [bantuan, pendaftaran, "2025", indonesia, gratis, program, kerja, tahun, daftar, "000", akun, rp, tautan, bpjs, sosial]
+    3: [yg, orang, vaksin, air, semua, lebih, kesehatan, hari, anak, video, sakit, tersebut, obat, narasi, facebook]
+    4: [video, akun, facebook, narasi, "2025", beredar, sebuah, "2024", dibagikan, tersebut, media, diklaim, sosial, berikut, indonesia]
+    5: [indonesia, israel, iran, negara, palestina, dunia, timnas, amerika, china, presiden, orang, perang, militer, tni, gaza]
+    6: [unit, bank, hadiah, uang, "000", daftar, gratis, akun, undian, "10", mobil, rp, berhadiah, nasabah, motor]
